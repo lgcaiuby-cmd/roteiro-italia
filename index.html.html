@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sul da Itália 2026 — Guga, Paula & Maria</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --teal:#0F6E56;--teal-light:#E1F5EE;--teal-mid:#1D9E75;
+    --coral:#D85A30;--coral-light:#FAECE7;
+    --amber:#BA7517;--amber-light:#FAEEDA;
+    --purple:#534AB7;--purple-light:#EEEDFE;
+    --gray:#5F5E5A;--gray-light:#F1EFE8;
+    --text:#2C2C2A;--text2:#5F5E5A;--text3:#888780;
+    --border:#D3D1C7;--bg:#fff;--bg2:#F8F7F4;
+  }
+  body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:var(--bg2);color:var(--text);line-height:1.6;font-size:15px}
+  a{color:var(--teal);text-decoration:none}
+
+  /* HERO */
+  .hero{background:linear-gradient(135deg,#085041 0%,#1D9E75 50%,#0F6E56 100%);padding:3rem 2rem;text-align:center;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+  .hero-tag{display:inline-block;background:rgba(255,255,255,.15);color:#fff;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:4px 14px;border-radius:20px;margin-bottom:1rem;border:1px solid rgba(255,255,255,.2)}
+  .hero h1{color:#fff;font-size:2.4rem;font-weight:700;margin-bottom:.5rem;position:relative}
+  .hero p{color:rgba(255,255,255,.85);font-size:1rem;margin-bottom:1.5rem;position:relative}
+  .hero-badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;position:relative}
+  .hero-badge{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25);color:#fff;padding:5px 14px;border-radius:20px;font-size:12px}
+
+  /* STATS */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:#fff;border-bottom:1px solid var(--border)}
+  .stat{padding:1.2rem;text-align:center;border-right:1px solid var(--border)}
+  .stat:last-child{border-right:none}
+  .stat-val{font-size:1.8rem;font-weight:700;color:var(--teal);display:block}
+  .stat-lbl{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em}
+
+  /* CONTAINER */
+  .container{max-width:900px;margin:0 auto;padding:2rem 1.5rem}
+
+  /* SECTION TITLES */
+  .sec-title{font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1rem;display:flex;align-items:center;gap:8px}
+  .sec-title::after{content:'';flex:1;height:1px;background:var(--border)}
+
+  /* BANNER */
+  .banner{background:var(--teal-light);border-left:4px solid var(--teal-mid);border-radius:0 8px 8px 0;padding:1rem 1.25rem;margin-bottom:2rem;display:flex;gap:12px;align-items:flex-start}
+  .banner-icon{font-size:1.4rem;flex-shrink:0}
+  .banner strong{color:var(--teal);display:block;margin-bottom:3px;font-size:14px}
+  .banner p{color:#085041;font-size:13px;line-height:1.5}
+
+  /* TIMELINE DAYS */
+  .timeline{position:relative;padding-left:2.5rem;margin-bottom:2rem}
+  .timeline::before{content:'';position:absolute;left:11px;top:0;bottom:0;width:2px;background:var(--border)}
+  .day-block{position:relative;margin-bottom:1.5rem}
+  .day-block::before{content:'';position:absolute;left:-2.05rem;top:1.1rem;width:10px;height:10px;border-radius:50%;background:var(--teal-mid);border:2px solid #fff;box-shadow:0 0 0 2px var(--teal-mid)}
+  .day-block.special::before{background:var(--coral);box-shadow:0 0 0 2px var(--coral)}
+  .day-card{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+  .day-card.special{border-color:var(--coral);border-width:2px}
+  .day-header{padding:.75rem 1rem;display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none}
+  .day-header:hover{background:var(--bg2)}
+  .day-num-badge{background:var(--teal-light);color:var(--teal);font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;white-space:nowrap;flex-shrink:0}
+  .day-num-badge.bday{background:#FAECE7;color:var(--coral)}
+  .day-title-wrap{flex:1}
+  .day-card-title{font-size:14px;font-weight:600;color:var(--text)}
+  .day-card-sub{font-size:12px;color:var(--text3)}
+  .region-pill{font-size:10px;padding:2px 8px;border-radius:20px;white-space:nowrap;flex-shrink:0}
+  .r-campania{background:var(--teal-light);color:#085041}
+  .r-basilicata{background:var(--amber-light);color:#412402}
+  .r-puglia{background:var(--purple-light);color:#26215C}
+  .r-viagem{background:var(--gray-light);color:#2C2C2A}
+  .day-toggle{color:var(--text3);font-size:18px;flex-shrink:0;transition:transform .2s}
+  .day-body{display:none;border-top:1px solid var(--border);padding:1rem}
+  .day-body.open{display:block}
+  .day-body p{margin-bottom:.5rem;font-size:13px;color:var(--text2)}
+  .acts-list{list-style:none;margin-bottom:1rem}
+  .acts-list li{padding:5px 0;font-size:13px;display:flex;gap:8px;align-items:flex-start;border-bottom:1px solid #F1EFE8}
+  .acts-list li:last-child{border-bottom:none}
+  .acts-list li::before{content:'›';color:var(--teal-mid);font-weight:700;margin-top:1px;flex-shrink:0}
+  .food-box{background:var(--coral-light);border-radius:8px;padding:.75rem 1rem;margin-bottom:1rem}
+  .food-box .food-title{font-size:12px;font-weight:700;color:var(--coral);margin-bottom:3px}
+  .food-box p{font-size:12px;color:#4A1B0C;line-height:1.5;margin:0}
+  .transport-box{background:var(--gray-light);border-radius:8px;padding:.75rem 1rem}
+  .transport-box p{font-size:12px;color:var(--gray);line-height:1.5;margin:0}
+  .transport-box strong{color:var(--text)}
+
+  /* BIRTHDAY CARD */
+  .birthday-card{background:linear-gradient(135deg,#FFF3E8 0%,#FAECE7 100%);border:2px solid var(--coral);border-radius:12px;padding:1.5rem;margin-bottom:2rem;text-align:center}
+  .birthday-card h3{font-size:1.3rem;color:var(--coral);margin-bottom:.5rem}
+  .birthday-card p{font-size:13px;color:#4A1B0C;line-height:1.5}
+  .birthday-card .big{font-size:2.5rem;margin-bottom:.5rem}
+
+  /* FLIGHTS */
+  .flight-table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:.5rem}
+  .flight-table th{text-align:left;padding:8px 10px;font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--border)}
+  .flight-table td{padding:10px;border-bottom:1px solid #F1EFE8;vertical-align:middle}
+  .flight-table tr:last-child td{border-bottom:none}
+  .airline-pill{background:var(--gray-light);color:var(--gray);padding:2px 8px;border-radius:6px;font-size:11px;font-weight:600}
+  .price-green{color:var(--teal);font-weight:700}
+
+  /* TRANSPORT TABLE */
+  .transport-table{width:100%;border-collapse:collapse;font-size:13px}
+  .transport-table th{text-align:left;padding:8px 10px;font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--border)}
+  .transport-table td{padding:10px;border-bottom:1px solid #F1EFE8;vertical-align:top}
+  .transport-table tr:last-child td{border-bottom:none}
+
+  /* BUDGET */
+  .budget-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem}
+  .budget-item{background:#fff;border:1px solid var(--border);border-radius:10px;padding:1rem}
+  .budget-cat{font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.25rem}
+  .budget-val{font-size:1.4rem;font-weight:700;color:var(--teal)}
+  .budget-desc{font-size:11px;color:var(--text3);margin-top:3px}
+  .bar-wrap{background:var(--gray-light);border-radius:4px;height:6px;margin-top:6px;overflow:hidden}
+  .bar{height:6px;border-radius:4px}
+
+  /* HACKS */
+  .hack-list{list-style:none}
+  .hack-item{display:flex;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--border)}
+  .hack-item:last-child{border-bottom:none}
+  .hack-num{width:28px;height:28px;background:var(--teal-light);color:var(--teal);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;margin-top:2px}
+  .hack-item strong{display:block;font-size:14px;margin-bottom:3px;color:var(--text)}
+  .hack-item p{font-size:13px;color:var(--text2);margin:0;line-height:1.5}
+
+  /* GASTRONOMY GRID */
+  .food-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:2rem}
+  .food-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:1rem}
+  .food-card .fc-region{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);margin-bottom:.25rem}
+  .food-card .fc-name{font-size:13px;font-weight:700;color:var(--text);margin-bottom:.25rem}
+  .food-card .fc-desc{font-size:11px;color:var(--text3);line-height:1.4}
+
+  /* FOOTER */
+  .footer{background:#085041;color:rgba(255,255,255,.7);text-align:center;padding:2rem;font-size:12px;margin-top:3rem}
+  .footer strong{color:#fff}
+
+  /* OPEN JAW */
+  .route-visual{display:flex;align-items:center;justify-content:center;gap:1rem;padding:1.5rem;background:#fff;border-radius:12px;border:1px solid var(--border);margin-bottom:1rem;flex-wrap:wrap}
+  .route-city{text-align:center}
+  .route-city .city-code{font-size:1.6rem;font-weight:800;color:var(--teal)}
+  .route-city .city-name{font-size:11px;color:var(--text3)}
+  .route-arrow-line{display:flex;flex-direction:column;align-items:center;gap:2px;flex:1;min-width:80px}
+  .arrow-label{font-size:10px;color:var(--text3)}
+  .arrow-line{width:100%;height:2px;background:var(--border);position:relative}
+  .arrow-line::after{content:'▶';position:absolute;right:-6px;top:-7px;color:var(--teal-mid);font-size:12px}
+
+  /* RESPONSIVE */
+  @media(max-width:600px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .stat:nth-child(2){border-right:none}
+    .stat:nth-child(3){border-right:1px solid var(--border)}
+    .hero h1{font-size:1.7rem}
+    .budget-grid{grid-template-columns:1fr}
+    .flight-table{font-size:12px}
+  }
+  @media print{
+    .day-body{display:block!important}
+    .day-toggle{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">Roteiro de Viagem • Smart Travel</div>
+  <h1>Sul da Itália 2026</h1>
+  <p>Uma aventura inesquecível para Guga, Paula &amp; Maria ✨</p>
+  <div class="hero-badges">
+    <span class="hero-badge">25 Jul – 7 Ago 2026</span>
+    <span class="hero-badge">14 dias</span>
+    <span class="hero-badge">Nápoles → Matera → Puglia</span>
+    <span class="hero-badge">Aniversário de 15 anos da Maria 🎂</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><span class="stat-val">14</span><span class="stat-lbl">dias de viagem</span></div>
+  <div class="stat"><span class="stat-val">5</span><span class="stat-lbl">destinos</span></div>
+  <div class="stat"><span class="stat-val" style="color:#D85A30">€59</span><span class="stat-lbl">p/ pessoa/dia</span></div>
+  <div class="stat"><span class="stat-val">€2.500</span><span class="stat-lbl">orçamento total</span></div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+
+  <!-- BIRTHDAY BANNER -->
+  <div class="birthday-card">
+    <div class="big">🎂</div>
+    <h3>Comemorando 15 anos da Maria no sul da Itália!</h3>
+    <p>O Dia 12 (5 de agosto) é totalmente dedicado à Maria — manhã em Gallipoli, a ilha medieval com a mais bela praia da Puglia, e à noite um jantar especial de aniversário no <strong>Ristorante Alle Due Corti</strong> em Lecce — um palazzo do século XVII com a melhor cucina povera leccese da região.</p>
+  </div>
+
+  <!-- ROTA -->
+  <p class="sec-title">Estratégia de voo — open jaw</p>
+  <div class="route-visual">
+    <div class="route-city"><div class="city-code">MCO</div><div class="city-name">Orlando</div></div>
+    <div class="route-arrow-line"><div class="arrow-label">25 Jul · Ida</div><div class="arrow-line"></div></div>
+    <div class="route-city"><div class="city-code">NAP</div><div class="city-name">Nápoles</div></div>
+    <div style="color:var(--text3);font-size:11px;padding:0 .5rem">→ terra →</div>
+    <div class="route-city"><div class="city-code">BRI</div><div class="city-name">Bari</div></div>
+    <div class="route-arrow-line"><div class="arrow-label">7 Ago · Volta</div><div class="arrow-line"></div></div>
+    <div class="route-city"><div class="city-code">MCO</div><div class="city-name">Orlando</div></div>
+  </div>
+  <div class="banner" style="margin-bottom:2rem">
+    <div class="banner-icon">✈️</div>
+    <div>
+      <strong>Por que open jaw?</strong>
+      <p>Voe para Nápoles e retorne de Bari — sem repetir rota, sem carro de volta, sem desgaste. Economiza 2 dias de logística e €100+ em transporte. Busque no <a href="https://www.google.com/travel/flights">Google Flights</a>, <a href="https://www.skyscanner.com">Skyscanner</a> ou <a href="https://www.kayak.com">Kayak</a> como "voo de ida e volta com aeroportos diferentes".</p>
+    </div>
+  </div>
+
+  <!-- VOOS -->
+  <p class="sec-title">Voos recomendados</p>
+  <div style="background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:.75rem">
+    <div style="padding:.75rem 1rem;background:var(--teal-light);font-size:12px;font-weight:600;color:#085041">Ida — Orlando/Miami → Nápoles (NAP)</div>
+    <table class="flight-table">
+      <thead><tr><th>Companhia</th><th>Rota</th><th>Duração</th><th>Previsão p/ pessoa</th></tr></thead>
+      <tbody>
+        <tr><td><span class="airline-pill">Lufthansa</span></td><td>MCO → MUC → NAP</td><td>13h50m</td><td class="price-green">~$850–1.050</td></tr>
+        <tr><td><span class="airline-pill">Air France</span></td><td>MIA → CDG → NAP</td><td>14h30m</td><td class="price-green">~$800–1.000</td></tr>
+        <tr><td><span class="airline-pill">British Airways</span></td><td>MCO → LHR → NAP</td><td>15h10m</td><td class="price-green">~$900–1.100</td></tr>
+        <tr><td><span class="airline-pill">ITA Airways</span></td><td>MIA → FCO → NAP</td><td>14h00m</td><td class="price-green">~$870–1.050</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div style="background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:2rem">
+    <div style="padding:.75rem 1rem;background:var(--purple-light);font-size:12px;font-weight:600;color:#26215C">Volta — Bari (BRI) → Orlando/Miami</div>
+    <table class="flight-table">
+      <thead><tr><th>Companhia</th><th>Rota</th><th>Duração</th><th>Previsão p/ pessoa</th></tr></thead>
+      <tbody>
+        <tr><td><span class="airline-pill">Lufthansa</span></td><td>BRI → MUC → MCO</td><td>15h30m</td><td class="price-green">~$750–950</td></tr>
+        <tr><td><span class="airline-pill">Air France</span></td><td>BRI → CDG → MIA</td><td>15h00m</td><td class="price-green">~$720–900</td></tr>
+        <tr><td><span class="airline-pill">Ryanair+AA</span></td><td>BRI → LHR → MCO</td><td>16h+</td><td class="price-green">~$600–900</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ITINERÁRIO -->
+  <p class="sec-title">Itinerário dia a dia</p>
+  <p style="font-size:13px;color:var(--text3);margin-bottom:1.5rem">Clique em cada dia para ver detalhes, gastronomia e transporte.</p>
+
+  <div class="timeline">
+
+    <!-- DAY 1 -->
+    <div class="day-block">
+      <div class="day-card">
+        <div class="day-header" onclick="toggle(this)">
+          <span class="day-num-badge">Dia 1 · Sáb 25 Jul</span>
+          <div class="day-title-wrap"><div class="day-card-title">Chegada em Nápoles</div><div class="day-card-sub">Aeroporto → Quartieri Spagnoli</div></div>
+          <span class="region-pill r-campania">Campânia</span>
+          <span class="day-toggle">›</span>
+        </div>
+        <div class="day-body">
+          <p>Pouso no Aeroporto de Nápoles (NAP). Metrô Linha 2 até Piazza Garibaldi (€1,30/pessoa). Instale-se e respire: vocês chegaram ao Sul.</p>
+          <ul class="acts-list">
+            <li>Tarde: Passeio de orientação no Quartieri Spagnoli — ruelas labirínticas e palazzi coloridos</li>
+            <li>Visita à Igreja del Gesù Nuovo — barroco napolitano gratuito</li>
+            <li>Noite na Piazza del Gesù Nuovo com pizza margherita na Pizzeria Di Matteo (a mais antiga do bairro, €4,50)</li>
+          </ul>
+          <div class="food-box">
+            <div class="food-title">🍕 Pizza Margherita histórica</div>
+            <p>A pizza margherita foi criada em 1889 em Nápoles para homenagear a Rainha Margherita de Savoia — tomate, mozzarella e manjericão nas cores da bandeira italiana. <strong>Pizzeria Di Matteo</strong> — Via dei Tribunali 94. €4,50.</p>
+          </div>
+          <div class="transport-box"><p><strong>Transporte:</strong> Metrô NAP → Piazza Garibaldi (Linha 2, €1,30). A pé até B&B no centro histórico. Dica: compre Unico Campania se usar metrô nos próximos dias.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 2 -->
+    <div class="day-block">
+      <div class="day-card">
+        <div class="day-header" onclick="toggle(this)">
+          <span class="day-num-badge">Dia 2 · Dom 26 Jul</span>
+          <div class="day-title-wrap"><div class="day-card-title">Nápoles — Spaccanapoli</div><div class="day-card-sub">O coração greco-romano da cidade</div></div>
+          <span class="region-pill r-campania">Campânia</span>
+          <span class="day-toggle">›</span>
+        </div>
+        <div class="day-body">
+          <p>A Via dei Tribunali e a Spaccanapoli cortam o centro histórico em linha reta desde a época greco-romana — a antiga Neapolis.</p>
+          <ul class="acts-list">
+            <li>Manhã: Mercato Pignasecca — café da manhã com sfogliatella (€1,50)</li>
+            <li>Duomo de Nápoles e cripta de San Gennaro — gratuito</li>
+            <li>MADRE – Museo d'Arte Contemporanea: €8 adultos, gratuito aos domingos</li>
+            <li>Tarde: Castel dell'Ovo à beira-mar — entrada gratuita e vista do Vesúvio</li>
+            <li>Noite: Spaghetti alle vongole no Mercato Pignasecca por €8–12</li>
+          </ul>
+          <div class="food-box">
+            <div class="food-title">🥐 Sfogliatella</div>
+            <p>Pastel crocante em forma de concha, com recheio de ricota e laranja cristalizada. Inventado no Convento de Santa Rosa no século XVII. O melhor de Nápoles está na <strong>Pasticceria Attanasio</strong> — Via Ferrovia 3, desde 1930. €1,50.</p>
+          </div>
+          <div class="transport-box"><p><strong>Transporte:</strong> Tudo a pé no centro histórico. As estações de metrô de arte têm obras dos maiores artistas modernos italianos — visitar é gratuito. Estação Toledo é a mais bonita do mundo (CNN, 2014).</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 3 -->
+    <div class="day-block">
+      <div class="day-card">
+        <div class="day-header" onclick="toggle(this)">
+          <span class="day-num-badge">Dia 3 · Seg 27 Jul</span>
+          <div class="day-title-wrap"><div class="day-card-title">Pompeia — Cidade Congelada no Tempo</div><div class="day-card-sub">Circumvesuviana · 35 min de Nápoles</div></div>
+          <span class="region-pill r-campania">Campânia</span>
+          <span class="day-toggle">›</span>
+        </div>
+        <div class="day-body">
+          <p>A cidade destruída pela erupção do Vesúvio em 79 d.C. Um dos maiores sítios arqueológicos do mundo — e <strong>Maria entra de graça</strong> (menores de 18 anos, gratuito).</p>
+          <ul class="acts-list">
+            <li>07:30 — Circumvesuviana de Napoli Garibaldi (€3,20/pessoa, 35 min)</li>
+            <li>08:00 — Ruínas abertas: Casa dei Vettii, Anfiteatro, Foro, Lupanar</li>
+            <li>Dica: chegue cedo para evitar o calor de agosto e multidões</li>
+            <li>Tarde: Optional — subida ao Monte Vesúvio (+€30/pp com guia obrigatório)</li>
+          </ul>
+          <div class="food-box">
+            <div class="food-title">🧀 Almoço de mercado</div>
+            <p>Leve de Nápoles: compre no Mercato Pignasecca cedo pela manhã — pão casareccio, provolone del Monaco, salame napoletano. Almoço completo por €5/pessoa, muito melhor que os restaurantes turísticos ao redor de Pompeia.</p>
+          </div>
+          <div class="transport-box"><p><strong>Transporte:</strong> Circumvesuviana: Napoli Garibaldi → Pompei Scavi Villa dei Misteri. €3,20/pessoa ida. Entrada Pompeia: €18 adultos. <strong>Maria: GRATUITO</strong> (menores 18 anos). Reservar ingresso online: pompeiisites.org</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 4 -->
+    <div class="day-block">
+      <div class="day-card">
+        <div class="day-header" onclick="toggle(this)">
+          <span class="day-num-badge">Dia 4 · Ter 28 Jul</span>
+          <div class="day-title-wrap"><div class="day-card-title">Costa Amalfitana</div><div class="day-card-sub">Amalfi · Cetara · Positano</div></div>
+          <span class="region-pill r-campania">Campânia</span>
+          <span class="day-toggle">›</span>
+        </div>
+        <div class="day-body">
+          <p>A Divina Costiera — os 50km mais fotogênicos da Europa. Penhascos a pique, limoneiros, vilas coloridas e o mar mais azul da Itália.</p>
+          <ul class="acts-list">
+            <li>08:00 — Ônibus SITA de Nápoles até Amalfi (€3–5/pp, ~2h)</li>
+            <li>Manhã em Amalfi: Duomo di Sant'Andrea (€3), vielas históricas</li>
+            <li>Almoço em Cetara: aldeia de pesca famosa pela colatura di alici</li>
+            <li>Tarde: Ferry Amalfi → Positano (€8) — a vila mais fotogênica</li>
+            <li>Pôr do sol na Praia Fornillo (gratuita, menos lotada que a principal)</li>
+          </ul>
+          <div class="food-box">
+            <div class="food-title">🍝 Spaghetti con colatura di alici — Cetara</div>
+            <p>A colatura di alici de Cetara é descendente direto do garum romano — molho de anchova fermentada por até 3 anos em barris de castanheiro. Um fio sobre spaghetti com alho e limão transforma o simples no sublime. <strong>Trattoria San Pietro, Cetara</strong>, €12.</p>
+          </div>
+          <div class="transport-box"><p><strong>Transporte:</strong> SITA bus: Terminal Napoli → Amalfi (~2h, €3–5). Ferry Amalfi→Positano: €8. Retorno: SITA Positano→Salerno→Nápoles ou ferry direto (€15). Reservar ferry: <a href="https://www.travelmar.it">travelmar.it</a></p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 5 -->
+    <div class="day-block">
+      <div class="day-card">
+        <div class="day-header" onclick="toggle(this)">
+          <span class="day-num-badge">Dia 5 · Qua 29 Jul</span>
+          <div class="day-title-wrap"><div class="day-card-title">Nápoles → Matera</div><div class="day-card-sub">Travessia para a Basilicata · Flixbus 3h30</div></div>
+          <span class="region-pill r-basilicata">Basilicata</span>
+          <span class="day-toggle">›</span>
+        </div>
+        <div class="day-body">
+          <p>De uma cidade mítica para outra. Matera, a "Cidade dos Sassi", é habitada há 9.000 anos — uma das cidades continuamente habitadas mais antigas do mundo. UNESCO e Capital Europeia da Cultura 2019.</p>
+          <ul class="acts-list">
+            <li>Manhã: Check-out Nápoles e última sfogliatella</li>
+            <li>Flixbus Nápoles → Matera (~3h30, saídas matutinas)</li>
+            <li>Check-in no B&B nel Sasso (hospedagem dentro das grutas de pedra!)</li>
+            <li>Tarde: Primeira exploração dos Sassi Barisano ao entardecer</li>
+            <li>Noite: Vista panorâmica dos Sassi iluminados do Belvedere</li>
+          </ul>
+          <div class="food-box">
+            <div class="food-title">🍞 Pane di Matera DOP com pecorino canestrato</div>
+            <p>O pão de Matera tem formato de sol (crosta dourada escura) e é feito com semola rimacinata — tradição protegida por lei italiana. Compre no <strong>Panificio Biancaluna</strong> por €2. O pecorino canestrato lucano é curado em formas de vime com noz-moscada e tomilho naturais.</p>
+          </div>
+          <div class="transport-box"><p><strong>Transporte:</strong> Flixbus Napoli → Matera. Reserve com antecedência em <a href="https://www.flixbus.it">flixbus.it</a>. ~€15–22/pessoa. Alternativa: Itabus. Hospedagem: Booking.com, busque "Matera sasso cave B&B".</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 6 -->
+    <div class="day-block">
+      <div class="day-card">
+        <div class="day-header" onclick="toggle(this)">
+          <span class="day-num-badge">Dia 6 · Qui 30 Jul</span>
+          <div class="day-title-wrap"><div class="day-card-title">Matera — Os Sassi</div><div class="day-card-sub">9.000 anos de história habitada</div></div>
+          <span class="region-pill r-basilicata">Basilicata</span>
+          <span class="day-toggle">›</span>
+        </div>
+        <div class="day-body">
+          <p>Um dia inteiro nas pedras. Matera foi Capital Europeia da Cultura 2019 e é Património da UNESCO. Um lugar que muda completamente a percepção de tempo e civilização.</p>
+          <ul class="acts-list">
+            <li>Manhã: Visita guiada pelos Sassi Caveoso (o mais antigo) — €10/pp</li>
+            <li>Igreja de Santa Maria de Idris — escavada na rocha, afrescos bizantinos originais</li>
+            <li>Cripta del Peccato Originale — a "Cappella Sistina rupestre", 10km de Matera (€6)</li>
+            <li>Tarde: Museu Nazionale Ridola — arqueologia pré-histórica (€4)</li>
+            <li>Entardecer: Belvedere di Murgia Timone — vista dos Sassi de frente, a 3km</li>
+          </ul>
+          <div class="food-box">
+            <div class="food-title">🥣 Crapiata lucana</div>
+            <p>Sopa de leguminosas de Matera — grão-de-bico, feijão, lentilhas, fava — cozida lentamente com azeite de Basilicata. Era o "prato do povo" nos séculos de miséria que marcaram o sul. Hoje é símbolo de resistência e identidade. <strong>Ristorante Baccanti</strong> (Via Sant'Angelo 58) — €9.</p>
+          </div>
+          <div class="transport-box"><p><strong>Transporte:</strong> Tudo a pé em Matera. Alugue e-bike se quiser chegar à Cripta del Peccato Originale (10km). Táxi compartilhado também existe por €5/pessoa.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 7 -->
+    <div class="day-block">
+      <div class="day-card">
+        <div class="day-header" onclick="toggle(this)">
+          <span class="day-num-badge">Dia 7 · Sex 31 Jul</span>
+          <div class="day-title-wrap"><div class="day-card-title">Matera → Alberobello</div><div class="day-card-sub">Bem-vindas à Puglia!</div></div>
+          <span class="region-pill r-puglia">Puglia</span>
+          <span class="day-toggle">›</span>
+        </div>
+        <div class="day-body">
+          <p>Chegada na Puglia! Alberobello — a cidade dos trulli, pequenas casas de pedra calcária com telhado cônico, símbolo do Mediterrâneo e Património da UNESCO. Uma das paisagens mais únicas do mundo.</p>
+          <ul class="acts-list">
+            <li>Manhã: Ônibus FAL Matera → Altamura → Alberobello (~2h, €6–10/pp)</li>
+            <li>Check-in no trullo alugado — a melhor experiência da região!</li>
+            <li>Tarde: Primeira exploração da Zona dei Trulli — Rione Monti (1.000+ trulli)</li>
+            <li>Trullo Sovrano — único trullo de 2 andares: €1,50</li>
+            <li>Noite: Jantar na Piazza del Popolo com os trulli iluminados</li>
+          </ul>
+          <div class="food-box">
+            <div class="food-title">🍝 Orecchiette alle cime di rapa</div>
+            <p>O prato símbolo da Puglia — massa em formato de orelha pequena (feita à mão sem ovo) com brócolis rabe refogado no azeite, anchova e pecorino. As mulheres que fazem orecchiette à mão ainda são vistas nas ruas de Bari Vecchia. <strong>Trattoria Il Poeta Contadino</strong>, Alberobello — €10–12.</p>
+          </div>
+          <div class="transport-box"><p><strong>Transporte:</strong> Ferrovie Appulo Lucane (FAL): Matera → Altamura → Bari → Alberobello. Horários em <a href="http://www.fal.it">fal.it</a>. Alugue um trullo no Booking.com ou Airbnb — experiência única para 3 pessoas, €40–60/noite.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 8 -->
+    <div class="day-block">
+      <div class="day-card">
+        <div class="day-header" onclick="toggle(this)">
+          <span class="day-num-badge">Dia 8 · Sáb 01 Ago</span>
+          <div class="day-title-wrap"><div class="day-card-title">Valle d'Itria</div><div class="day-card-sub">Locorotondo · Cisternino · Paisagem única</div></div>
+          <span class="region-pill r-puglia">Puglia</span>
+          <span class="day-toggle">›</span>
+        </div>
+        <div class="day-body">
+          <p>O vale dos trulli não para em Alberobello. Locorotondo, Cisternino e os olivais milenares são igualmente espetaculares — e muito menos turísticos.</p>
+          <ul class="acts-list">
+            <li>Manhã: Locorotondo (20 min de ônibus) — vila circular branca sobre o vale</li>
+            <li>Almoço em Cisternino: bombette pugliesi nos açougues do centro histórico</li>
+            <li>Tarde: Bike ou carro alugado pelo Valle d'Itria (€30/dia para os 3)</li>
+            <li>Entardecer em Alberobello: trulli cor-de-rosa ao pôr do sol</li>
+          </ul>
+          <div class="food-box">
+            <div class="food-title">🥩 Bombette pugliesi de Cisternino</div>
+            <p>Involtini de carne de porco recheados com capocollo, pecorino e especiarias, assados em espeto. Em Cisternino, os açougues têm churrasqueiras integradas — você escolhe na banca e come ali mesmo. <strong>€3–5 por bombetta</strong>. Uma das experiências mais autênticas e acessíveis da Puglia.</p>
+          </div>
+          <div class="transport-box"><p><strong>Transporte:</strong> Ônibus local Alberobello → Locorotondo: €2. Alberobello → Cisternino: €3–4 (FSE). Ou bike alugada no centro de Alberobello: €15/dia para os 3.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 9 -->
+    <div class="day-block">
+      <div class="day-card">
+        <div class="day-header" onclick="toggle(this)">
+          <span class="day-num-badge">Dia 9 · Dom 02 Ago</span>
+          <div class="day-title-wrap"><div class="day-card-title">Ostuni + Praia Adriático</div><div class="day-card-sub">A Cidade Branca e o mar turquesa</div></div>
+          <span class="region-pill r-puglia">Puglia</span>
+          <span class="day-toggle">›</span>
+        </div>
+        <div class="day-body">
+          <p>Ostuni, a "Città Bianca", é deslumbrante sobre o vale de olivais. A 15km, as praias da Adriático têm águas turquesa que competem com qualquer paraíso tropical.</p>
+          <ul class="acts-list">
+            <li>Manhã: Caminhada sem roteiro pelo centro histórico de Ostuni</li>
+            <li>Praia de Torre Canne (15km, ônibus regional €2,50): areia branca, água cristalina</li>
+            <li>Sombrinha: €10–15/dia para 3 pessoas</li>
+            <li>Tarde: Snorkel, mergulho livre, relax total para Maria</li>
+            <li>Entardecer: Aperol spritz no terraço de Ostuni com vista do mar distante</li>
+          </ul>
+          <div class="food-box">
+            <div class="food-title">🐙 Polpo alla pignata</div>
+            <p>Polvo cozido em panela de barro com tomate, azeite, capperi e azeitonas — técnica transmitida pelos pescadores adriáticos por séculos. O barro retém o calor de forma que nenhuma panela moderna replica. <strong>Trattoria La Sommità</strong>, Ostuni — €14.</p>
+          </div>
+          <div class="transport-box"><p><strong>Transporte:</strong> Ônibus Alberobello → Ostuni: 1h, ~€5. Check-in em Ostuni. Ônibus local para Torre Canne: €2,50 ida. Alternativa: táxi compartilhado €8–10.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 10 -->
+    <div class="day-block">
+      <div class="day-card">
+        <div class="day-header" onclick="toggle(this)">
+          <span class="day-num-badge">Dia 10 · Seg 03 Ago</span>
+          <div class="day-title-wrap"><div class="day-card-title">Ostuni → Lecce</div><div class="day-card-sub">A Florença do Sul</div></div>
+          <span class="region-pill r-puglia">Puglia</span>
+          <span class="day-toggle">›</span>
+        </div>
+        <div class="day-body">
+          <p>Lecce é a "Florença do Sul" — barroco em pedra calcária local tão macia que os escultores dos séculos XVI–XVII criaram detalhes impossíveis de replicar. A cidade mais elegante da Puglia.</p>
+          <ul class="acts-list">
+            <li>Manhã: Trem Ostuni → Lecce (40 min, €5–8/pp)</li>
+            <li>Piazza del Duomo — a mais bela praça barroca da Itália</li>
+            <li>Basílica di Santa Croce — obra-prima do barroco leccese, entrada gratuita</li>
+            <li>Anfiteatro Romano no centro da cidade — sec. II d.C., gratuito</li>
+            <li>Tarde: Mercato Coperto — burrata, olio, fichi d'India</li>
+          </ul>
+          <div class="food-box">
+            <div class="food-title">☕ Pasticciotto leccese + caffè in ghiaccio</div>
+            <p>Pasticciotto: massa crocante quente recheada com creme confeiteiro. Inventado em Galatina em 1745. O caffè in ghiaccio (café gelado) é o ritual matinal leccese — espresso sobre gelo moído com creme di latte. <strong>Caffè Alvino</strong>, Piazza Sant'Oronzo, desde 1868. €1,50 + €1,50.</p>
+          </div>
+          <div class="transport-box"><p><strong>Transporte:</strong> Trenitalia: Ostuni → Lecce, 40–50 min, €5–8/pp. App Trenitalia para compra. Lecce é completamente a pé — uma das melhores cidades italianas para caminhada.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 11 -->
+    <div class="day-block">
+      <div class="day-card">
+        <div class="day-header" onclick="toggle(this)">
+          <span class="day-num-badge">Dia 11 · Ter 04 Ago</span>
+          <div class="day-title-wrap"><div class="day-card-title">Lecce + Otranto Medieval</div><div class="day-card-sub">Barroco pela manhã, Idade Média à tarde</div></div>
+          <span class="region-pill r-puglia">Puglia</span>
+          <span class="day-toggle">›</span>
+        </div>
+        <div class="day-body">
+          <p>Um dia com dois mundos: a elegância barroca de Lecce e a força medieval de Otranto — a cidade mais oriental da Itália, onde a Europa olha para o Oriente.</p>
+          <ul class="acts-list">
+            <li>Manhã: Museo Faggiano — buraco no chão que revelou 2.000 anos de história: €6</li>
+            <li>Castello di Carlo V: exposição temporária, €3</li>
+            <li>Tarde: Ônibus para Otranto (1h, €4) — Castello Aragonese e Cattedrale</li>
+            <li>Mosaico de 1163 no chão da catedral — um dos mais extraordinários da Europa</li>
+            <li>Baia dei Turchi: praia selvagem a 4km de Otranto, gratuita e deslumbrante</li>
+          </ul>
+          <div class="food-box">
+            <div class="food-title">🥐 Rustico leccese + Puccia</div>
+            <p>Rustico: torta de massa folhada recheada com béchamel, mozzarella e tomate. É o fast food histórico de Lecce. Puccia: pão achatado com olive e recheio à escolha. <strong>Forno San Luca</strong>, Via dei Perroni — melhor rustico da cidade por €1,50. Não saia de Lecce sem comer um.</p>
+          </div>
+          <div class="transport-box"><p><strong>Transporte:</strong> Ônibus STP Lecce → Otranto: 1h, €4/pp. Saídas regulares da Piazza Sant'Oronzo. Para Baia dei Turchi: caminhada de 4km de Otranto, ou bike de aluguel €5/dia.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 12 — BIRTHDAY -->
+    <div class="day-block special">
+      <div class="day-card special">
+        <div class="day-header" onclick="toggle(this)">
+          <span class="day-num-badge bday">Dia 12 · Qua 05 Ago ⭐</span>
+          <div class="day-title-wrap"><div class="day-card-title">🎂 Aniversário da Maria — Gallipoli</div><div class="day-card-sub">O dia mais especial da viagem</div></div>
+          <span class="region-pill r-puglia">Puglia</span>
+          <span class="day-toggle">›</span>
+        </div>
+        <div class="day-body">
+          <p>Gallipoli foi escolhida a dedo para o aniversário de Maria — uma ilha medieval conectada ao continente por uma ponte de pedra, com a mais bela praia da Puglia e um centro histórico de contos de fada.</p>
+          <ul class="acts-list">
+            <li>Manhã: Ônibus Lecce → Gallipoli (1h, €3,50)</li>
+            <li>Passeio pela Città Vecchia de Gallipoli: Castello Angioino + Catedral barroca</li>
+            <li>Praia Riviera di Levante (5 min a pé) — areia branca e mar verde-esmeralda</li>
+            <li>Tarde livre na praia para Maria e família</li>
+            <li>19:00 — Aperitivo na Città Vecchia com vista do pôr do sol sobre o mar</li>
+            <li>21:00 — 🎂 JANTAR DE ANIVERSÁRIO: Ristorante Alle Due Corti, Lecce</li>
+          </ul>
+          <div class="food-box" style="background:#FFF3E8;border:1px solid #F0997B">
+            <div class="food-title" style="color:var(--coral)">🎂 Jantar especial de aniversário — Burrata + Orecchiette al ragù</div>
+            <p style="color:#4A1B0C"><strong>Ristorante Alle Due Corti</strong> (Lecce) é referência nacional em cucina povera leccese. A burrata fresca local com vincotto de figos é uma das entradas mais emocionantes da Itália. Um jantar memorável para celebrar os 15 anos da Maria.<br><strong>Orçamento: ~€30–35/pessoa, ~€100 para 3.</strong><br>Reserve com antecedência: <a href="https://www.alleduecorti.com">alleduecorti.com</a></p>
+          </div>
+          <div class="transport-box"><p><strong>Transporte:</strong> STP bus Lecce → Gallipoli: 1h, €3,50/pp. Gallipoli completamente a pé. Retorno: último ônibus ~21:30 ou táxi para Lecce (€20–25).</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 13 -->
+    <div class="day-block">
+      <div class="day-card">
+        <div class="day-header" onclick="toggle(this)">
+          <span class="day-num-badge">Dia 13 · Qui 06 Ago</span>
+          <div class="day-title-wrap"><div class="day-card-title">Lecce → Bari Vecchia</div><div class="day-card-sub">O grand finale da Puglia</div></div>
+          <span class="region-pill r-puglia">Puglia</span>
+          <span class="day-toggle">›</span>
+        </div>
+        <div class="day-body">
+          <p>Bari, capital da Puglia. O labirinto medieval de Bari Vecchia, a Basílica di San Nicola e a melhor focaccia do mundo como último presente da viagem.</p>
+          <ul class="acts-list">
+            <li>Manhã: Trem Lecce → Bari (1h30, €10–12/pp)</li>
+            <li>Bari Vecchia: se perder deliberadamente nas ruelas é o programa</li>
+            <li>Basílica di San Nicola — relíquias de São Nicolau (o Papai Noel original!), gratuita</li>
+            <li>Mulheres fazendo orecchiette à mão nas ruas — compre direto delas</li>
+            <li>Lungomare Nazario Sauro: calçadão à beira-mar ao entardecer</li>
+            <li>Última ceia: focaccia barese + taralli + lampascioni</li>
+          </ul>
+          <div class="food-box">
+            <div class="food-title">🫓 Focaccia barese</div>
+            <p>Alta, esponjosa, com azeite extra generoso, pomodorini semi-secos e olive. Completamente diferente da versão genovesa. A massa fica de molho em água gelada — o segredo da textura inconfundível. <strong>Panificio Santa Rita</strong>, Bari Vecchia, sai quentinha às 11h. €3 o quadrado grande.</p>
+          </div>
+          <div class="transport-box"><p><strong>Transporte:</strong> Trenitalia: Lecce → Bari, várias saídas diárias. Compre no app. Pernoite em hotel próximo ao aeroporto BRI ou no centro (shuttle de €4 ao aeroporto).</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 14 -->
+    <div class="day-block">
+      <div class="day-card">
+        <div class="day-header" onclick="toggle(this)">
+          <span class="day-num-badge">Dia 14 · Sex 07 Ago</span>
+          <div class="day-title-wrap"><div class="day-card-title">Arrivederci! — Voo de Volta</div><div class="day-card-sub">Aeroporto de Bari (BRI)</div></div>
+          <span class="region-pill r-viagem">Viagem</span>
+          <span class="day-toggle">›</span>
+        </div>
+        <div class="day-body">
+          <p>Fim de uma viagem inesquecível. O Aeroporto de Bari (BRI) fica a 8km do centro — metrô direto em 18 minutos.</p>
+          <ul class="acts-list">
+            <li>Café da manhã final com cornetto e cappuccino ao balcão</li>
+            <li>Compras last-minute: taralli, olio d'oliva DOP, vinho primitivo di Manduria, burrata</li>
+            <li>Metrô ou shuttle até Aeroporto Karol Wojtyla di Bari (BRI)</li>
+            <li>Voo com conexão para Orlando ou Miami</li>
+          </ul>
+          <div class="food-box">
+            <div class="food-title">☕ Caffè e cornetto — o último</div>
+            <p>Aproveite o último bar italiano. O ritual do caffè ao balcão é a maior diferença cultural da Itália — ninguém senta, café tomado em 90 segundos, e o dia começa. Um espresso ao balcão: €1–1,30. A bebida mais civilizada do mundo.</p>
+          </div>
+          <div class="transport-box"><p><strong>Transporte:</strong> Metrô (Linea 2) Bari Centrale → Aeroporto: 18 min, €1,30. Ou Shuttle Terravision: €5/pp. Check-in 2h antes do voo internacional.</p></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end timeline -->
+
+  <!-- ORÇAMENTO -->
+  <p class="sec-title">Orçamento detalhado</p>
+  <div class="budget-grid">
+    <div class="budget-item">
+      <div class="budget-cat">Hospedagem</div>
+      <div class="budget-val">€ 680</div>
+      <div class="budget-desc">13 noites · B&Bs e trullo</div>
+      <div class="bar-wrap"><div class="bar" style="width:27%;background:var(--teal-mid)"></div></div>
+    </div>
+    <div class="budget-item">
+      <div class="budget-cat">Alimentação</div>
+      <div class="budget-val">€ 1.380</div>
+      <div class="budget-desc">14 dias · mercados + trattorias</div>
+      <div class="bar-wrap"><div class="bar" style="width:55%;background:var(--amber)"></div></div>
+    </div>
+    <div class="budget-item">
+      <div class="budget-cat">Transporte interno</div>
+      <div class="budget-val">€ 235</div>
+      <div class="budget-desc">trens + ônibus + ferries</div>
+      <div class="bar-wrap"><div class="bar" style="width:9%;background:var(--purple)"></div></div>
+    </div>
+    <div class="budget-item">
+      <div class="budget-cat">Entradas + museus</div>
+      <div class="budget-val">€ 105</div>
+      <div class="budget-desc">Pompeia, Matera, etc.</div>
+      <div class="bar-wrap"><div class="bar" style="width:4%;background:var(--coral)"></div></div>
+    </div>
+  </div>
+  <div style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:1rem 1.25rem;margin-bottom:2rem;display:flex;justify-content:space-between;align-items:center">
+    <div>
+      <div style="font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.06em">Total estimado</div>
+      <div style="font-size:11px;color:var(--text3)">Jantar aniversário Maria incluído (€100)</div>
+    </div>
+    <div style="font-size:2rem;font-weight:800;color:var(--teal)">€ 2.500</div>
+  </div>
+
+  <!-- HACKS -->
+  <p class="sec-title">5 hacks de economia essenciais</p>
+  <div style="background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:2rem">
+    <ul class="hack-list" style="padding:0 1.25rem">
+      <li class="hack-item">
+        <div class="hack-num">1</div>
+        <div><strong>Menores de 18 anos entram de graça em Pompeia</strong><p>Maria entra sem pagar (economia de €18). Extensível a vários museus nacionais italianos. Sempre pergunte na bilheteria antes de pagar.</p></div>
+      </li>
+      <li class="hack-item">
+        <div class="hack-num">2</div>
+        <div><strong>Café da manhã no bar local — nunca sentado</strong><p>Um caffè + cornetto ao balcão custa €1,50–2,50 por pessoa. Sentado na mesma mesa, paga 3x mais. Regra de ouro da Itália — siga os locais.</p></div>
+      </li>
+      <li class="hack-item">
+        <div class="hack-num">3</div>
+        <div><strong>Mercados cobertos para almoço — economia de 60%</strong><p>Mercato Pignasecca (Nápoles), Mercato del Carmine (Lecce), Mercato Coperto (Bari). Frutas, pão, queijo, frios — almoço completo por €4–6 por pessoa.</p></div>
+      </li>
+      <li class="hack-item">
+        <div class="hack-num">4</div>
+        <div><strong>FSEtreni — a rede barata da Puglia</strong><p>Ferrovie Sud Est conecta Bari, Alberobello, Martina Franca e Lecce por €3–8 por trecho. Mais barato que Trenitalia para distâncias curtas da região.</p></div>
+      </li>
+      <li class="hack-item">
+        <div class="hack-num">5</div>
+        <div><strong>Centros históricos são gratuitos — e valem tudo</strong><p>Lecce, Ostuni, Bari Vecchia, Matera (exterior), Alberobello — passear pelas ruas já é o espetáculo. Igrejas barrocas gratuitas. Reserve o dinheiro de entradas para o que realmente importa.</p></div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- GASTRONOMIA -->
+  <p class="sec-title">Mapa gastronômico da viagem</p>
+  <div class="food-grid">
+    <div class="food-card"><div class="fc-region">Nápoles</div><div class="fc-name">Pizza Margherita</div><div class="fc-desc">A original, na città que a inventou. Pizzeria Di Matteo, €4,50.</div></div>
+    <div class="food-card"><div class="fc-region">Nápoles</div><div class="fc-name">Sfogliatella</div><div class="fc-desc">Pastel crocante de ricota. Pasticceria Attanasio, €1,50.</div></div>
+    <div class="food-card"><div class="fc-region">Costa Amalfi</div><div class="fc-name">Colatura di alici</div><div class="fc-desc">Spaghetti com molho de anchova fermentada. Cetara, €12.</div></div>
+    <div class="food-card"><div class="fc-region">Matera</div><div class="fc-name">Crapiata lucana</div><div class="fc-desc">Sopa de leguminosas do povo. Ristorante Baccanti, €9.</div></div>
+    <div class="food-card"><div class="fc-region">Puglia</div><div class="fc-name">Orecchiette al ragù</div><div class="fc-desc">Massa feita à mão, símbolo da Puglia. €10–12.</div></div>
+    <div class="food-card"><div class="fc-region">Cisternino</div><div class="fc-name">Bombette pugliesi</div><div class="fc-desc">Involtini de porco no espeto. Açougues do centro, €3–5.</div></div>
+    <div class="food-card"><div class="fc-region">Lecce</div><div class="fc-name">Pasticciotto</div><div class="fc-desc">Pastel de creme quente. Caffè Alvino, €1,50.</div></div>
+    <div class="food-card"><div class="fc-region">Lecce</div><div class="fc-name">Rustico leccese</div><div class="fc-desc">Torta folhada béchamel. Forno San Luca, €1,50.</div></div>
+    <div class="food-card"><div class="fc-region">Bari</div><div class="fc-name">Focaccia barese</div><div class="fc-desc">Alta, esponjosa, tomate e olive. Panificio Santa Rita, €3.</div></div>
+  </div>
+
+</div><!-- end container -->
+
+<!-- FOOTER -->
+<div class="footer">
+  <p><strong>Sul da Itália 2026 · Guga, Paula &amp; Maria</strong></p>
+  <p style="margin-top:.5rem">Roteiro elaborado com amor para os 15 anos da Maria 🎂</p>
+  <p style="margin-top:.25rem">25 de julho – 7 de agosto de 2026 · Campânia · Basilicata · Puglia</p>
+</div>
+
+<script>
+function toggle(header){
+  var body=header.nextElementSibling;
+  var arrow=header.querySelector('.day-toggle');
+  var isOpen=body.classList.contains('open');
+  body.classList.toggle('open',!isOpen);
+  arrow.style.transform=isOpen?'':'rotate(90deg)';
+}
+// open day 1 by default
+document.querySelector('.day-header').click();
+</script>
+</body>
+</html>
